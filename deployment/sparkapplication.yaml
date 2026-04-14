@@ -1,0 +1,13 @@
+apiVersion: sparkoperator.k8s.io/v1beta2
+kind: SparkApplication
+metadata:
+  name: etl-pipeline
+spec:
+  type: Java
+  mode: cluster
+  image: spark-etl:latest
+  mainClass: org.ravi.cli.Main
+  arguments:
+    - --pipeline
+    - s3://configs/customer_orders.yaml
+  sparkVersion: "3.5.0"

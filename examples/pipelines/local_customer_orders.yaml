@@ -1,0 +1,43 @@
+name: local_customer_order_pipeline
+
+sources:
+  - name: customers
+    type: csv
+    path: examples/data/customers.csv
+    options:
+      header: true
+
+  - name: orders
+    type: csv
+    path: examples/data/orders.csv
+    options:
+      header: true
+
+transformations:
+
+  - type: join
+    left: customers
+    right: orders
+    joinType: inner
+    condition: customers.id = orders.customer_id
+    output: customer_orders
+
+  - type: filter
+    input: customer_orders
+    condition: amount > 100
+    output: high_value_orders
+
+  - type: aggregation
+    input: high_value_orders
+    groupBy:
+      - region
+    metrics:
+      total_sales: sum(amount)
+    output: region_sales
+
+targets:
+
+  - name: sales_output
+    input: region_sales
+    type: json
+    path: examples/output/region_sales

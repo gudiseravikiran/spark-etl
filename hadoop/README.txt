@@ -1,0 +1,1 @@
+This folder is created to satisfy Hadoop winutils check on Windows tests. For full Hadoop compatibility, place winutils.exe here.
